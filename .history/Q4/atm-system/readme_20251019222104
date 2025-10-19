@@ -1,0 +1,7 @@
+Issues in original code (as per the problem statement):
+
+The ATM skipped the PIN verification step, going directly from Idle → Authenticated.
+✅ Fixed: Added an intermediate CardInsertedState that requires enterPin(true) before authentication.
+
+The ATM did not return to Idle after cash dispensing.
+✅ Fixed: Updated DispensingCashState to transition back to IdleState after calling dispenseCash().
